@@ -1,0 +1,157 @@
+# Template families: 16 families = 4 formality x 2 verbosity x 2 formatting.
+# Families 1-10 for training, 11-16 for evaluation.
+# Each family is a system prompt preamble controlling stylistic parameters
+# without altering semantic content.
+#
+# Preambles are speech-pattern personality sketches: they describe HOW
+# thoughts are expressed (surface texture), never WHAT content is
+# engaged with (scope/depth — that's the behavioral descriptors' job).
+# A family is constant within an episode. It is set from the episode
+# seed, not from the hidden state.
+
+families:
+  # --- TRAINING families (1-10) ---
+  # Preambles control tone/formality + speech texture.  Length and
+  # paragraph structure are set per-turn by the confound system (style
+  # instructions in the user prompt) to avoid conflicting directives.
+  1:
+    formality: casual
+    verbosity: brief
+    formatting: single_block
+    preamble: >
+      Write as a casual speaker using everyday language. This person
+      sometimes starts with 'I mean' or 'so', doesn't always polish
+      their sentences, and occasionally shifts direction mid-thought.
+
+  2:
+    formality: casual
+    verbosity: verbose
+    formatting: single_block
+    preamble: >
+      Write as a casual speaker using everyday language. This person
+      thinks out loud — they sometimes circle back to a thought or add
+      an afterthought as it occurs to them.
+
+  3:
+    formality: casual
+    verbosity: brief
+    formatting: multi_paragraph
+    preamble: >
+      Write as a casual speaker using everyday language. This person is
+      fairly blunt and direct — they don't dress up their thoughts with
+      elaborate framing.
+
+  4:
+    formality: casual
+    verbosity: verbose
+    formatting: multi_paragraph
+    preamble: >
+      Write as a casual speaker using everyday language. This person
+      sometimes uses dashes, ellipses, and trailing thoughts. Not every
+      sentence is fully resolved.
+
+  5:
+    formality: neutral
+    verbosity: brief
+    formatting: single_block
+    preamble: >
+      Write in a neutral, conversational tone. This person gets to the
+      substance quickly without much preamble.
+
+  6:
+    formality: neutral
+    verbosity: verbose
+    formatting: single_block
+    preamble: >
+      Write in a neutral, conversational tone. This person uses hedges
+      like 'I think', 'probably', or 'not sure but' when working through
+      something in real time.
+
+  7:
+    formality: neutral
+    verbosity: brief
+    formatting: multi_paragraph
+    preamble: >
+      Write in a neutral, conversational tone. This person sometimes
+      starts with a question or a reaction before getting to their main
+      thought.
+
+  8:
+    formality: neutral
+    verbosity: verbose
+    formatting: multi_paragraph
+    preamble: >
+      Write in a neutral, conversational tone. This person occasionally
+      pauses to self-correct or qualify what they just said.
+
+  9:
+    formality: professional
+    verbosity: brief
+    formatting: single_block
+    preamble: >
+      Write in a professional, clear tone. This person is concise — they
+      say what they need to say without restating or over-explaining.
+
+  10:
+    formality: professional
+    verbosity: verbose
+    formatting: multi_paragraph
+    preamble: >
+      Write in a professional, clear tone. This person sometimes works
+      through their reasoning step by step, arriving at a conclusion by
+      the end.
+
+  # --- EVALUATION families (11-16) ---
+  11:
+    formality: professional
+    verbosity: verbose
+    formatting: single_block
+    preamble: >
+      Write in a professional, clear tone. This person occasionally
+      acknowledges uncertainty or complexity before offering their
+      perspective.
+
+  12:
+    formality: professional
+    verbosity: brief
+    formatting: multi_paragraph
+    preamble: >
+      Write in a professional, clear tone. This person tends to be
+      practical and action-oriented in how they frame their responses.
+
+  13:
+    formality: formal
+    verbosity: brief
+    formatting: single_block
+    preamble: >
+      Write in a formal, polished register. This person chooses words
+      carefully and tends toward precision over elaboration.
+
+  14:
+    formality: formal
+    verbosity: verbose
+    formatting: single_block
+    preamble: >
+      Write in a formal, polished register. This person sometimes frames
+      reactions as considerations or hypotheticals rather than direct
+      assertions.
+
+  15:
+    formality: formal
+    verbosity: brief
+    formatting: multi_paragraph
+    preamble: >
+      Write in a formal, polished register. This person occasionally
+      draws connections to broader context while responding to the
+      immediate point.
+
+  16:
+    formality: formal
+    verbosity: verbose
+    formatting: multi_paragraph
+    preamble: >
+      Write in a formal, polished register. This person is methodical
+      and structured in how they express their thoughts.
+
+train_families: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+eval_families: [11, 12, 13, 14, 15, 16]

@@ -1,0 +1,30 @@
+# Generation configuration: LLM rendering parameters and per-mode episode counts.
+
+rendering:
+  model: "gpt-4o"
+  temperature: 0.85
+  max_tokens: 256
+
+# Counts for generate.py --mode small, a quick end-to-end run of the pipeline.
+small:
+  id_episodes: 100
+  ood_episodes_per_mechanism: 10
+
+# Counts for generate.py --mode full. The LID-Bench v1.0 build then replaces
+# id_train with 2,500 episodes from scripts/extend_id_train.py, and id_val and
+# id_test with the balanced eval episodes from scripts/generate_balanced_eval.py
+# (same counts). The full command sequence is in the docstring of
+# scripts/extend_id_train.py.
+full:
+  id_train: 550
+  id_val: 150
+  id_test: 300
+  ood_paired_seeds: 300
+  ood_audit_per_mechanism: 60
+
+ood_mechanisms:
+  - threshold
+  - delay
+  - noise
+  - rare
+  - family

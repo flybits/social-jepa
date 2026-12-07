@@ -1,0 +1,115 @@
+# Behavioral descriptor mapping from latent coordinates to qualitative
+# generation instructions.
+#
+# Thresholds: low < 0.3, medium [0.3, 0.7], high > 0.7.
+#
+# Descriptors encode state through functional behavior (what the user
+# DOES in the conversation), not through vocabulary. They are
+# discourse-level: they specify response scope, stance and focus.
+# The specific words used come from the conversation topic, so the
+# same state is expressed in different words in different
+# conversations.
+#
+# Trust descriptors prescribe engagement DEPTH (how seriously the user
+# processes what was said), not content BREADTH (how many ideas to
+# include). Prescribing breadth would tie response length to trust.
+#
+# Constraints on every descriptor:
+#   1. No emotional vocabulary or psychological state labels
+#   2. No length cues (length controlled entirely by confounds)
+#   3. Descriptions must produce different text per conversation scenario
+#
+# The six axes:
+#   trust       -> cognitive engagement depth
+#   resistance  -> stance continuation
+#   arousal     -> response immediacy
+#   load        -> point coverage
+#   confusion   -> conversation tracking
+#   stress      -> topic focus
+
+thresholds:
+  low_upper: 0.3
+  high_lower: 0.7
+
+descriptors:
+  trust:
+    low: >-
+      Takes what was said at face value. Does not probe why,
+      explore what follows, or connect it to larger implications.
+      May simply note the point and move to a different practical
+      consideration.
+    medium: >-
+      The user engages genuinely with the substance. May explore
+      one aspect further or raise a thought of their own.
+    high: >-
+      The user engages with the reasoning behind what was said.
+      They treat the exchange as worth thinking through --
+      considering why, what follows, or what it means for their
+      own situation.
+  resistance:
+    low: >-
+      The user goes along with the direction the conversation is
+      heading. They build on whatever the agent raised, extending
+      or elaborating the agent's point without redirecting.
+    medium: >-
+      The user engages with what was said but qualifies their
+      agreement or adds their own angle before continuing.
+    high: >-
+      The user steers back to their own thread. They may nod at
+      what was said, but their response picks up something THEY
+      were thinking about earlier or introduces their own direction.
+      The agent's latest point does not drive this response.
+  arousal:
+    low: >-
+      The user responds to the general topic under discussion
+      rather than to the specific thing the agent just said.
+      Their response could fit at many different points in this
+      conversation.
+    medium: >-
+      The user responds to what the agent said while occasionally
+      relating it to the broader context of the discussion.
+    high: >-
+      The user responds specifically to what the agent just said
+      or did. Their response is clearly a reaction to the
+      particular details of the most recent exchange, not a
+      general comment about the topic.
+  load:
+    low: >-
+      Addresses everything the agent brought up. If the agent
+      made multiple points, the user responds to each of them
+      and may draw connections between them.
+    medium: >-
+      Engages with the main point the agent raised. May briefly
+      acknowledge secondary points but doesn't go into them.
+    high: >-
+      Only engages with one element of what the agent said.
+      Other points the agent raised go unaddressed, as if the
+      user didn't fully register them.
+  confusion:
+    low: >-
+      Picks up precisely where the conversation left off. Their
+      response shows they have followed the thread and builds
+      logically on what was discussed.
+    medium: >-
+      Generally follows the current thread but occasionally drifts
+      to a related thought from earlier in the discussion. Mostly
+      tracks where the conversation is, with minor tangents.
+    high: >-
+      Latches onto something from earlier in the conversation
+      rather than what the agent just said. Their reply connects
+      to the broader topic but picks up a previous thread or
+      tangent — as if still turning over an earlier point rather
+      than tracking the agent's latest contribution.
+  stress:
+    low: >-
+      The user's response touches on several different aspects of
+      the discussion. They may comment on one thing, then pivot to
+      a related observation, then bring in something else. Their
+      attention moves freely across the topic.
+    medium: >-
+      The user mostly stays on the current topic with an
+      occasional secondary thought.
+    high: >-
+      The user's entire response is about one specific thing.
+      Every sentence connects back to that single concern. They
+      do not branch out, address side points, or shift topics.

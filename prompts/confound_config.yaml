@@ -1,0 +1,15 @@
+# Confound randomization parameters.
+# All sampled independently of Z_t to prevent spurious correlations.
+
+length:
+  base_sentences_min: 1
+  base_sentences_max: 3
+  noise_fraction: 0.20  # +/- 20% deviation from base
+
+punctuation_style:
+  options: ["minimal", "standard", "expressive"]
+  weights: [0.33, 0.34, 0.33]
+
+paragraph_structure:
+  options: ["single_block", "multi_sentence"]
+  weights: [0.50, 0.50]

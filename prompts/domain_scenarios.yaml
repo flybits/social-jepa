@@ -1,0 +1,63 @@
+# Domain scenario descriptions: 10 per domain, 50 total.
+# Each scenario is a 1-2 sentence description injected into the rendering
+# prompt to establish domain context.
+
+Tutoring:
+  - "A tutoring session on introductory calculus, focusing on derivatives."
+  - "A tutoring session helping a student understand basic linear algebra concepts."
+  - "A tutoring session reviewing essay writing structure and argumentation."
+  - "A tutoring session on introductory chemistry, covering chemical bonding."
+  - "A tutoring session about fundamental programming concepts in Python."
+  - "A tutoring session on introductory statistics and probability."
+  - "A tutoring session helping a student with reading comprehension strategies."
+  - "A tutoring session covering the basics of cellular biology."
+  - "A tutoring session on world history, focusing on the industrial revolution."
+  - "A tutoring session about introductory physics and Newtonian mechanics."
+
+MedTriage:
+  - "A patient calling about persistent headaches that have worsened over the past week."
+  - "A patient seeking guidance after receiving unexpected lab results."
+  - "A patient describing recurring chest tightness during physical activity."
+  - "A patient worried about a new skin lesion that appeared recently."
+  - "A patient calling about managing chronic back pain that disrupts daily life."
+  - "A parent calling about their child's persistent fever and lethargy."
+  - "A patient asking about medication side effects they are experiencing."
+  - "A patient describing gastrointestinal symptoms after a recent trip abroad."
+  - "A patient calling about difficulty sleeping and increasing anxiety."
+  - "A patient seeking a second opinion on a recommended surgical procedure."
+
+CustomerService:
+  - "A customer calling about a billing discrepancy on their monthly statement."
+  - "A customer reporting a defective product received in a recent order."
+  - "A customer requesting a refund for a service they found unsatisfactory."
+  - "A customer asking about the status of a delayed delivery."
+  - "A customer wanting to cancel a subscription and requesting a partial refund."
+  - "A customer complaining about poor service at a recent visit."
+  - "A customer disputing a charge they do not recognize on their account."
+  - "A customer needing help with account login issues and password recovery."
+  - "A customer inquiring about upgrade options for their current plan."
+  - "A customer following up on a support ticket that has been unresolved."
+
+CareerMentoring:
+  - "A mentee exploring career options after completing their undergraduate degree."
+  - "A mentee seeking advice on transitioning from academia to industry."
+  - "A mentee preparing for an upcoming job interview at a large company."
+  - "A mentee considering whether to pursue a graduate degree or enter the workforce."
+  - "A mentee asking for feedback on their resume and professional profile."
+  - "A mentee navigating a difficult relationship with their current manager."
+  - "A mentee exploring whether to accept a job offer or wait for other options."
+  - "A mentee seeking guidance on developing leadership skills early in their career."
+  - "A mentee wondering how to negotiate a salary increase at their current job."
+  - "A mentee considering a career pivot into a completely different field."
+
+Persuasion:
+  - "A debate about whether universal basic income would benefit society."
+  - "A discussion about the effectiveness of renewable energy mandates."
+  - "A debate on whether social media platforms should be more heavily regulated."
+  - "A discussion about the merits of remote work versus in-office work."
+  - "A debate about whether standardized testing should be eliminated in schools."
+  - "A discussion about the ethics of artificial intelligence in hiring decisions."
+  - "A debate on whether governments should impose a carbon tax."
+  - "A discussion about the value of a liberal arts education versus vocational training."
+  - "A debate about whether the voting age should be lowered to sixteen."
+  - "A discussion about the role of technology in modern healthcare delivery."

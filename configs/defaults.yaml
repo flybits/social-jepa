@@ -1,0 +1,165 @@
+# Social-JEPA / LID-Bench default configuration.
+
+num_turns: 25
+
+trait_distributions:
+  openness: {alpha: 2, beta: 2}
+  patience: {alpha: 2, beta: 2}
+  expertise: {alpha: 2, beta: 4}
+
+initial_dynamic_distributions:
+  trust:     {alpha: 3, beta: 2}
+  resistance: {alpha: 2, beta: 3}
+  arousal:   {alpha: 2, beta: 2}
+  load:      {alpha: 2, beta: 3}
+  confusion: {alpha: 2, beta: 3}
+  stress:    {alpha: 2, beta: 3}
+
+# Primary action-effect coefficients alpha_j(a) (paper table "Action-effect coefficients")
+# Row order: Clarify, Validate, Correct, Reframe, Summarize, Boundary, SuggestNext, Wait
+# Col order: trust, resistance, arousal, load, confusion, stress
+action_coefficients:
+  Clarify:     [+0.05, -0.03, -0.02, +0.02, -0.08, -0.02]
+  Validate:    [+0.08, -0.06, -0.03,  0.00, -0.02, -0.05]
+  Correct:     [+0.02, +0.05, +0.04, +0.05, -0.04, +0.03]
+  Reframe:     [+0.04, -0.02, +0.02, +0.03, -0.05, -0.01]
+  Summarize:   [+0.03, -0.04, -0.04, -0.06, -0.03, -0.03]
+  Boundary:    [-0.02, +0.08, +0.06, +0.01, +0.01, +0.04]
+  SuggestNext: [+0.03, +0.01, +0.01, +0.04, +0.02,  0.00]
+  Wait:        [+0.01, -0.01, -0.03, -0.03, +0.02, -0.01]
+
+# Secondary: trust backfire penalty kappa_tr(a)
+kappa_tr:
+  Clarify: 0.03
+  Validate: 0.03
+  Correct: 0.10
+  Reframe: 0.06
+  Summarize: 0.03
+  Boundary: 0.12
+  SuggestNext: 0.03
+  Wait: 0.01
+
+# Secondary: resistance damping by trust beta_res(a)
+beta_res:
+  Clarify: 0.04
+  Validate: 0.06
+  Correct: 0.02
+  Reframe: 0.02
+  Summarize: 0.04
+  Boundary: 0.02
+  SuggestNext: 0.02
+  Wait: 0.01
+
+# Backfire gate
+backfire_gate:
+  w_ga: 3.0     # arousal weight
+  w_gr: 4.0     # resistance weight
+  b_bf: 3.5     # bias
+
+# Coupling constants (shared across domains)
+coupling:
+  c_open: 0.4               # openness dampening on backfire
+  stress_to_resist: 0.03
+  confusion_to_arousal: 0.04
+  confusion_to_load: 0.03
+  patience_trust_to_load: 0.02
+  expertise_trust_to_confusion: 0.03
+  load_noexp_to_confusion: 0.02
+  resist_arousal_to_stress: 0.04
+  trust_to_stress: 0.02
+
+# Mean-reversion rates
+mean_reversion_rates:
+  trust: 0.02
+  resistance: 0.02
+  arousal: 0.05
+  load: 0.03
+  confusion: 0.03
+  stress: 0.03
+
+# Domain-specific equilibria (paper table "Domain-specific mean-reversion equilibria")
+domain_equilibria:
+  Tutoring:
+    trust: 0.40
+    resistance: 0.05
+    arousal: 0.05
+    load: 0.15
+    confusion: 0.20
+    stress: 0.05
+  MedTriage:
+    trust: 0.35
+    resistance: 0.10
+    arousal: 0.15
+    load: 0.15
+    confusion: 0.15
+    stress: 0.25
+  CustomerService:
+    trust: 0.35
+    resistance: 0.15
+    arousal: 0.10
+    load: 0.05
+    confusion: 0.05
+    stress: 0.10
+  CareerMentoring:
+    trust: 0.55
+    resistance: 0.05
+    arousal: 0.05
+    load: 0.10
+    confusion: 0.05
+    stress: 0.05
+  Persuasion:
+    trust: 0.25
+    resistance: 0.20
+    arousal: 0.15
+    load: 0.10
+    confusion: 0.05
+    stress: 0.10
+
+# Domain-specific initial state overrides
+domain_init_overrides:
+  Tutoring:
+    confusion: {alpha: 3, beta: 2}
+  MedTriage:
+    stress: {alpha: 3, beta: 2}
+    confusion: {alpha: 3, beta: 2}
+  CustomerService:
+    resistance: {alpha: 3, beta: 2}
+  CareerMentoring:
+    trust: {alpha: 4, beta: 2}
+  Persuasion:
+    resistance: {alpha: 3, beta: 2}
+    trust: {alpha: 2, beta: 3}
+
+# Noise model
+noise:
+  sigma_base: 0.02
+  eta: 0.5   # arousal scaling factor: sigma = sigma_base * (1 + eta * arousal)
+
+# Time gap distribution
+time_gap:
+  short_weight: 0.7
+  short_mu: 0.0
+  short_sigma: 0.5
+  long_weight: 0.3
+  long_mu: 1.5
+  long_sigma: 0.8
+  clip_min: 0.1
+  clip_max: 20.0
+
+# Per-episode jitter
+jitter_fraction: 0.15  # +/- 15% uniform perturbation on coupling constants and non-zero alpha, kappa_tr, beta_res
+
+# Behavior policy
+policy:
+  rho: 0.3             # exploration fraction
+  beta_pi: 3.0         # softmax temperature for pi_struct
+  reward_weights: [1.0, -0.8, -0.2, -0.3, -0.5, -0.6]  # trust, resist, arousal, load, confusion, stress
+  n_min: 5             # pi_explore up-weights actions whose current cell has < n_min visits
+
+# Regime bins
+bins:
+  arousal_thresholds: [0.33, 0.67]
+  resistance_thresholds: [0.33, 0.67]
+  trust_thresholds: [0.33, 0.67]
+  boundary_half_width: 0.5  # |w_ga * arousal + w_gr * resist - b_bf| <= this
+  time_gap_thresholds: [1.0, 5.0]  # short < 1, medium [1,5), long >= 5
